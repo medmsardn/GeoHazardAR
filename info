@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoHazard AR | Edukasi Bencana</title>
+    <style>
+        :root {
+            --blue: #2563EB;
+            --green: #10B981;
+            --orange: #F97316;
+            --dark: #1E293B;
+            --light: #F8FAFC;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+        
+        /* Navbar */
+        nav { background: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .logo { font-size: 24px; font-weight: bold; color: var(--blue); }
+        .logo span { color: var(--orange); }
+        .menu { display: flex; gap: 20px; }
+        .menu a { text-decoration: none; color: var(--dark); font-weight: 500; transition: color 0.3s; }
+        .menu a:hover { color: var(--orange); }
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content { display: none; position: absolute; background-color: white; min-width: 160px; box-shadow: 0px 8px 16px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden; }
+        .dropdown-content a { color: var(--dark); padding: 12px 16px; text-decoration: none; display: block; }
+        .dropdown-content a:hover { background-color: #f1f1f1; }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        /* Hero Section */
+        .hero { text-align: center; padding: 100px 20px; background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(16,185,129,0.1)); }
+        .hero h1 { font-size: 3rem; color: var(--blue); margin-bottom: 15px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; color: #475569; }
+        .btn { display: inline-block; padding: 12px 25px; background: var(--orange); color: white; text-decoration: none; border-radius: 25px; font-weight: bold; transition: transform 0.3s, background 0.3s; }
+        .btn:hover { background: #ea580c; transform: translateY(-3px); }
+
+        /* Sections */
+        section { padding: 80px 5%; }
+        h2 { text-align: center; font-size: 2.2rem; margin-bottom: 40px; color: var(--dark); }
+        
+        /* About Section */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); border-top: 4px solid var(--green); }
+        .card h3 { color: var(--blue); margin-bottom: 15px; }
+        ul { margin-left: 20px; }
+        
+        /* Disaster Sections */
+        .disaster-container { display: flex; flex-wrap: wrap; gap: 40px; margin-bottom: 60px; align-items: center; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .disaster-content { flex: 1; min-width: 300px; }
+        .disaster-content h3 { color: var(--orange); font-size: 1.8rem; margin-bottom: 15px; }
+        .grid-info { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .grid-info div { background: var(--light); padding: 15px; border-radius: 8px; border-left: 4px solid var(--blue); }
+
+        /* CSS Animations (Simulasi Visual) */
+        .simulasi { flex: 1; min-width: 300px; height: 250px; background: #E2E8F0; border-radius: 15px; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: flex-end; }
+        
+        /* 1. Longsor Animation */
+        .lereng { width: 0; height: 0; border-bottom: 250px solid var(--green); border-right: 300px solid transparent; position: absolute; left: 0; bottom: 0; }
+        .batu { width: 40px; height: 40px; background: #8B4513; border-radius: 8px; position: absolute; top: -50px; left: 50px; animation: longsorAnim 4s infinite linear; }
+        @keyframes longsorAnim {
+            0% { top: 0px; left: 10px; transform: rotate(0deg); }
+            50% { top: 180px; left: 200px; transform: rotate(180deg); }
+            100% { top: 180px; left: 200px; opacity: 0; }
+        }
+
+        /* 2. Gempa Animation */
+        .gedung { width: 80px; height: 150px; background: #64748B; border-radius: 5px 5px 0 0; position: relative; animation: gempaAnim 0.5s infinite; border: 2px solid #334155; }
+        .gedung::after { content: ''; width: 20px; height: 40px; background: #CBD5E1; position: absolute; bottom: 0; left: 30px; }
+        @keyframes gempaAnim {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-3px, 2px) rotate(-1deg); }
+            50% { transform: translate(3px, -2px) rotate(1deg); }
+            75% { transform: translate(-2px, -1px) rotate(-0.5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        /* 3. Banjir Animation */
+        .rumah-banjir { width: 100px; height: 80px; background: var(--orange); position: absolute; bottom: 20px; border-radius: 5px; }
+        .rumah-banjir::before { content: ''; width: 0; height: 0; border-left: 60px solid transparent; border-right: 60px solid transparent; border-bottom: 50px solid #333; position: absolute; top: -50px; left: -10px; }
+        .air-banjir { width: 100%; height: 0px; background: rgba(37,99,235,0.7); position: absolute; bottom: 0; animation: banjirAnim 5s infinite alternate; }
+        @keyframes banjirAnim {
+            0% { height: 10px; }
+            100% { height: 150px; }
+        }
+
+        /* Footer / Pengembang */
+        .pengembang-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        .profil { text-align: center; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); width: 250px; border-bottom: 4px solid var(--orange); }
+        .profil-img { width: 80px; height: 80px; background: var(--blue); color: white; font-size: 2rem; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 15px; }
+        footer { background: var(--dark); color: white; text-align: center; padding: 20px; margin-top: 50px; }
+
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .grid-info { grid-template-columns: 1fr; }
+            .menu { display: none; } /* Simplified for mobile snippet */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">GeoHazard <span>AR</span></div>
+        <div class="menu">
+            <a href="#beranda">Beranda</a>
+            <a href="#tentang">Tentang</a>
+            <div class="dropdown">
+                <a href="#pembelajaran">Pembelajaran ▼</a>
+                <div class="dropdown-content">
+                    <a href="#longsor">Longsor</a>
+                    <a href="#gempa">Gempa Bumi</a>
+                    <a href="#banjir">Banjir</a>
+                </div>
+            </div>
+            <a href="#pengembang">Pengembang</a>
+        </div>
+    </nav>
+
+    <section id="beranda" class="hero">
+        <h1>GeoHazard AR</h1>
+        <p>Media Pembelajaran Bencana Berbasis Tiga Dimensi yang Interaktif, Menarik, dan Mudah Dipahami.</p>
+        <a href="#pembelajaran" class="btn">Mulai Belajar</a>
+    </section>
+
+    <section id="tentang">
+        <h2>Tentang GeoHazard AR</h2>
+        <div class="about-grid">
+            <div class="card">
+                <h3>Latar Belakang</h3>
+                <p>Indonesia merupakan negara yang rawan terhadap bencana alam. Karena pemahaman siswa sering kali terbatas pada buku teks, GeoHazard AR hadir sebagai solusi inovatif memanfaatkan teknologi visual untuk menampilkan simulasi bencana secara nyata dan menarik.</p>
+            </div>
+            <div class="card">
+                <h3>Tujuan & Manfaat</h3>
+                <ul>
+                    <li><strong>Bagi Siswa:</strong> Mempermudah pemahaman materi secara visual dan interaktif.</li>
+                    <li><strong>Bagi Guru:</strong> Media pembelajaran inovatif untuk menjelaskan penyebab dan dampak bencana.</li>
+                    <li><strong>Bagi Pembelajaran:</strong> Meningkatkan daya tarik proses belajar dan pemahaman mitigasi.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="pembelajaran">
+        <h2>Pembelajaran Bencana</h2>
+
+        <div id="longsor" class="disaster-container">
+            <div class="simulasi">
+                <div class="lereng"></div>
+                <div class="batu"></div>
+                <div class="batu" style="animation-delay: 0.5s; left: 80px;"></div>
+            </div>
+            <div class="disaster-content">
+                <h3>Tanah Longsor</h3>
+                <p>Pergerakan massa tanah atau batuan dari tempat tinggi ke tempat yang lebih rendah.</p>
+                <div class="grid-info">
+                    <div>
+                        <strong>Penyebab:</strong>
+                        <ul><li>Hujan deras</li><li>Tanah labil</li><li>Penggundulan hutan</li><li>Aktivitas manusia</li></ul>
+                    </div>
+                    <div>
+                        <strong>Dampak & Mitigasi:</strong>
+                        <ul><li>Kerusakan infrastruktur</li><li>Terasering & tanam pohon</li><li>Buat saluran air</li></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="gempa" class="disaster-container" style="flex-direction: row-reverse;">
+            <div class="simulasi" style="background: #FFF1F2;">
+                <div class="gedung"></div>
+                <div class="gedung" style="height: 100px; margin-left: 20px; animation-delay: 0.2s;"></div>
+            </div>
+            <div class="disaster-content">
+                <h3>Gempa Bumi</h3>
+                <p>Getaran yang terjadi di permukaan bumi akibat pelepasan energi dari dalam secara tiba-tiba.</p>
+                <div class="grid-info">
+                    <div>
+                        <strong>Penyebab:</strong>
+                        <ul><li>Pergeseran lempeng</li><li>Aktivitas vulkanik</li></ul>
+                    </div>
+                    <div>
+                        <strong>Dampak & Mitigasi:</strong>
+                        <ul><li>Bangunan tahan gempa</li><li>Latihan evakuasi</li><li>Siapkan tas darurat</li></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="banjir" class="disaster-container">
+            <div class="simulasi" style="background: #F0FDF4;">
+                <div class="rumah-banjir"></div>
+                <div class="air-banjir"></div>
+            </div>
+            <div class="disaster-content">
+                <h3>Banjir</h3>
+                <p>Meluapnya volume air hingga menggenangi wilayah daratan yang biasanya kering.</p>
+                <div class="grid-info">
+                    <div>
+                        <strong>Penyebab:</strong>
+                        <ul><li>Hujan deras & sungai meluap</li><li>Drainase buruk</li><li>Sampah di saluran air</li></ul>
+                    </div>
+                    <div>
+                        <strong>Dampak & Mitigasi:</strong>
+                        <ul><li>Kerusakan rumah & penyakit</li><li>Bersihkan saluran air</li><li>Jangan buang sampah sembarangan</li></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pengembang" style="background: var(--light);">
+        <h2>Tim Pengembang</h2>
+        <div class="pengembang-list">
+            <div class="profil">
+                <div class="profil-img">👨‍🎓</div>
+                <h4>Muhammad Rasyid K. R.</h4>
+                <p>Mahasiswa</p>
+            </div>
+            <div class="profil">
+                <div class="profil-img">👩‍🎓</div>
+                <h4>Nabilla Ayu Safitri</h4>
+                <p>Mahasiswa</p>
+            </div>
+            <div class="profil">
+                <div class="profil-img">👨‍🎓</div>
+                <h4>Muhammad Edriashalwa D. A.</h4>
+                <p>Mahasiswa</p>
+            </div>
+            <div class="profil" style="border-bottom-color: var(--green);">
+                <div class="profil-img" style="background: var(--green);">👩‍🏫</div>
+                <h4>Dr. Anik Widiastuti, M.Pd.</h4>
+                <p>Dosen Pembimbing</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 GeoHazard AR. Media Pembelajaran Interaktif.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling untuk menu navbar
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
